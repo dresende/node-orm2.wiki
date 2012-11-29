@@ -1,1 +1,1 @@
-Welcome to the node-orm2 wiki!
+Check documentation in [Readme.md](https://github.com/dresende/node-orm2#install)
