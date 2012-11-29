@@ -1,1 +1,1 @@
-Check documentation in [Readme.md](https://github.com/dresende/node-orm2#install)
+Check documentation in [Readme.md](https://github.com/dresende/node-orm2#readme)
