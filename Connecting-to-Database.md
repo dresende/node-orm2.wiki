@@ -1,4 +1,21 @@
-To connect to a database, use `.connect`. You can pass a [URL](https://en.wikipedia.org/wiki/URL) string where the scheme is a supported driver or you can pass an `Object` with the parameters of the connection.
+Before connecting, you will need a supported driver. Here's the drivers and versions that are tested, add the ones you need to your `package.json`.
+
+ driver                | npm package                | version
+:----------------------|:---------------------------|:-----
+ mysql                 | mysql                      | 2.0.0-alpha8
+ postgres<br/>redshift | pg                         | ~1.0.0
+ sqlite                | sqlite3                    | 2.1.7
+ mongodb               | mongodb                    | 1.3.11
+
+These are the versions tested. Use others (older or newer) at your own risk.
+
+For example, to use `mysql` just do:
+
+```sh
+npm install mysql@2.0.0-alpha8 --save
+```
+
+To connect to a database, you can pass a [URL](https://en.wikipedia.org/wiki/URL) string where the scheme is a supported driver or you can pass an `Object` with the parameters of the connection.
 
 ```js
 var orm = require("orm");
