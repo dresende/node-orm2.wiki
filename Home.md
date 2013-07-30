@@ -2,7 +2,7 @@ Check documentation in [Readme.md](https://github.com/dresende/node-orm2#readme)
 
 The next topics are being built. Feel free to help us organize and keep this up-to-date.
 
-1. [Connecting to Database](Connecting-to-Database)
+1. [Connecting to Database](Connecting to Database)
 1. [Settings](Settings)
 1. [Defining Models](Defining-Models)
   1. [Model Properties](Model-Properties)
