@@ -1,4 +1,4 @@
-Settings are used to store key value pairs. A settings object is instanciated on `orm` (default values), then a snapshot is created to every `db` connection and then a snapshot to every defined `Model`. So changes to `orm.settings` will take effect only to connections made after the change, as well as changes to `db.settings` will only affect models defined after the change.
+Settings are used to store key value pairs. A settings object is instantiated on `orm` (default values), then a snapshot is created for every `db` connection and then a snapshot for each defined `Model`. So changes to `orm.settings` will take effect only to connections made after the change, and changes to `db.settings` will only affect models defined after the change.
 
 ```js
 var orm = require("orm");
@@ -19,7 +19,7 @@ orm.connect("....", function (err, db) {
 });
 ```
 
-Here's the strucutre of the default settings:
+Here's the structure of the default settings:
 
 ```js
 var Settings = {
@@ -45,7 +45,7 @@ var Settings = {
 
 Setting | Description
 :-------|:------------
-`properties.primary_key`     | the property name for the primary key of models
+`properties.primary_key`     | the property name for the primary key of models without an `id` defined
 `properties.association_key` | the property name of an association key (example: "user_id")
 `properties.required`        | if the default behaviour of a property is to be required or not
 `instance.cache`             | if instances should be cached (not actually cache, this is about Singleton behaviour)
