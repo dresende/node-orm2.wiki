@@ -42,15 +42,16 @@ var Settings = {
 	}
 };
 ```
-
-- `properties.primary_key`: the property name for the primary key of models;
-- `properties.association_key`: the property name of an association key (example: "user_id");
-- `properties.required`: if the default behaviour of a property is to be required or not;
-- `instance.cache`: if instances should be cached (not actually cache, this is about Singleton behaviour);
-- `instance.cacheSaveCheck`: if instances should be returned from cache if the cached instance is saved or not (don't change this unless you know what you're doing);
-- `instance.autoSave`: if activated, makes instances save instantly when any property is changed;
-- `instance.autoFetch`: if associations should be fetched automatically or not;
-- `instance.autoFetchLimit`: if `autoFetch` is activated, is the depth of associations it should fetch;
-- `instance.cascadeRemove`: removes associations when removing instances;
-- `instance.returnAllErrors`: if activated, instance saving will hold all errors and return them as an `Array` instead of returning on first error;
-- `connection.reconnect`: try to reconnect when connection is lost.
+Setting | Description
+:-------|:------------
+`properties.primary_key`     | the property name for the primary key of models;
+`properties.association_key` | the property name of an association key (example: "user_id");
+`properties.required`        | if the default behaviour of a property is to be required or not;
+`instance.cache`             | if instances should be cached (not actually cache, this is about Singleton behaviour);
+`instance.cacheSaveCheck`    | if instances should be returned from cache if the cached instance is saved or not (don't change this unless you know what you're doing);
+`instance.autoSave`          | if activated, makes instances save instantly when any property is changed;
+`instance.autoFetch`         | if associations should be fetched automatically or not;
+`instance.autoFetchLimit`    | if `autoFetch` is activated, is the depth of associations it should fetch;
+`instance.cascadeRemove`     | removes associations when removing instances;
+`instance.returnAllErrors`   | if activated, instance saving will hold all errors and return them as an `Array` instead of returning on first error;
+`connection.reconnect`       | try to reconnect when connection is lost.
