@@ -42,6 +42,7 @@ var Settings = {
 	}
 };
 ```
+
 Setting | Description
 :-------|:------------
 `properties.primary_key`     | the property name for the primary key of models;
