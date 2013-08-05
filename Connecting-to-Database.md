@@ -53,3 +53,56 @@ Valid options are:
 - `debug` (default: **false**): prints queries to console;
 - `pool` (default: **false**): manages a connection pool (only for `mysql` and `postgres`) using built-in driver pool;
 - `strdates` (default: **false**): saves dates as strings (only for `sqlite`).
+
+## Connecting to multiple databases
+ORM Models are bound to database connections, so if you need 'multi-tenancy', that is need to connect to different servers or databases, you can use something like this:
+
+```js
+
+// database.js
+
+var connections = {};
+
+function setup(db) {
+  var User   = db.define('user', ...);
+  var Shirt  = db.define('shirt', ...);
+  Shirt.hasOne('user', User, ...);
+}
+
+module.exports = function (host, database, cb) {
+  if (connections[host] && connections[host][database]) {
+    return connections[host][database];
+  }
+  
+  var opts = {
+    host     : host,
+    database : database,
+    protocol : 'mysql',
+    port     : '3306',
+    query    : { pool: true }
+  };
+  
+  orm.connect(opts, function (err, db) {
+    if (err) return cb(err);
+    
+    connections[host] = connections[host] || {};
+    connections[host][database] = db;
+    setup(db);
+    cb(null, db);
+  });  
+};
+
+// somewhere else, eg, middleware
+
+var database = require('./database');
+
+database('dbserver1', 'main', function (err, db) {
+  if (err) throw err;
+  
+  db.models.user.find(...);
+  
+  ...
+});
+```
+Connections are cached, so models will only be defined once per server+database.<br/>
+Because we're using a connection pool, we don't need to worry about running out of connections and we can run multiple queries at once.
