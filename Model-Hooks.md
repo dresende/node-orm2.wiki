@@ -36,3 +36,26 @@ var Person = db.define("person", {
 ```
 
 This workflow allows you to make asynchronous work before calling `next`.
+
+## Common Mistakes
+A common issue that people have involves accessing `this` from nested callbacks within a hook. The reason for this problem is that the `this` object is only valid within the scope of the top-most hook function, callbacks will have a different value. To correct the issue, create a variable to store a reference to `this` and use that variable to access the model's properties within callbacks.
+
+**Example**
+```js
+var Person = db.define("person", {
+	name    : String,
+	surname : String
+}, {
+	hooks: {
+		beforeCreate: function (next) {
+			var _this = this;
+			checkName(this, function(err, result)) {
+				if(err) return next(err);
+				_this.name = result.name;
+				_this.surname = result.surname;
+				next();
+			}
+		}
+	}
+});
+```
