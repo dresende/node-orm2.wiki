@@ -38,7 +38,9 @@ var Settings = {
 		returnAllErrors : false
 	},
 	connection : {
-		reconnect       : true
+		reconnect       : true,
+		pool            : false,
+		debug           : false
 	}
 };
 ```
@@ -56,3 +58,5 @@ Setting | Description
 `instance.cascadeRemove`     | removes associations when removing instances
 `instance.returnAllErrors`   | if activated, instance saving will hold all errors and return them as an `Array` instead of returning on first error
 `connection.reconnect`       | try to reconnect when connection is lost
+`connection.pool`            | use the driver connection pool (if supported)
+`connection.debug`           | print coloured queries to `stdout`
