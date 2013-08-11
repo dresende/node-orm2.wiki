@@ -54,6 +54,8 @@ Valid options are:
 - `pool` (default: **false**): manages a connection pool (only for `mysql` and `postgres`) using built-in driver pool;
 - `strdates` (default: **false**): saves dates as strings (only for `sqlite`).
 
+Both `debug` and `pool` can also be set using [Settings](Settings).
+
 ## Connecting to multiple databases
 ORM Models are bound to database connections, so if you need 'multi-tenancy', that is need to connect to different servers or databases, you can use something like this:
 
