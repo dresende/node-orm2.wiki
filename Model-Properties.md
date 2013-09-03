@@ -43,3 +43,30 @@ var Person = db.define("person", {
 	photo   : Buffer  // binary
 });
 ```
+#### Custom types
+
+You can add your own types to ORM like so:
+```js
+db.defineType('numberArray', {
+  datastoreType: function(prop) {
+    return 'TEXT'
+  },
+  // This is optional
+  valueToProperty: function(value, prop) {
+    if (Array.isArray(value)) {
+      return value;
+    } else {
+      return value.split(',').map(function (v) {
+        return Number(v);
+      });
+    }
+  },
+  // This is also optional
+  propertyToValue: function(value, prop) {
+    return value.join(',')
+  }
+});
+LottoTicket = db.define('lotto_ticket', {
+  numbers: { type: 'numberArray' }
+});
+```
