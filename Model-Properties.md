@@ -66,7 +66,7 @@ db.defineType('numberArray', {
     return value.join(',')
   }
 });
-LottoTicket = db.define('lotto_ticket', {
+var LottoTicket = db.define('lotto_ticket', {
   numbers: { type: 'numberArray' }
 });
 ```
