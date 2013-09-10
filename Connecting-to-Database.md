@@ -53,6 +53,7 @@ Valid options are:
 - `debug` (default: **false**): prints queries to console;
 - `pool` (default: **false**): manages a connection pool (only for `mysql` and `postgres`) using built-in driver pool;
 - `strdates` (default: **false**): saves dates as strings (only for `sqlite`).
+- `timezone` (default: **'local'**): store dates in the database using this timezone (only for `mysql`)
 
 Both `debug` and `pool` can also be set using [Settings](Settings).
 
