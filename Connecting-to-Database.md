@@ -2,7 +2,7 @@ Before connecting, you will need a supported driver. Here's the drivers and vers
 
  driver                | npm package                | version
 :----------------------|:---------------------------|:-----
- mysql                 | mysql                      | 2.0.0-alpha8
+ mysql                 | mysql                      | 2.0.0-alpha9
  postgres<br/>redshift | pg                         | ~1.0.0
  sqlite                | sqlite3                    | 2.1.7
  mongodb               | mongodb                    | 1.3.19
