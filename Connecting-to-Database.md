@@ -38,7 +38,7 @@ The callback is only called when the connection is done successfully (or unsucce
 var orm = require("orm");
 var db  = orm.connect("mysql://root:password@localhost/test");
 
-orm.on("connect", function (err) {
+db.on("connect", function (err) {
     if (err) {
         console.log("Something is wrong with the connection", err);
         return;
