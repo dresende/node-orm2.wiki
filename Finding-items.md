@@ -44,3 +44,11 @@ Person.count({id:1, status:'active'}, function(err,personIsActive) {
   ...
 });
 ```
+## Condiditions for find/count/one etc..
+All comma seperated key/values are AND'd together in the query. You may prefix a set of conditions with logical operators:
+```
+Person.find({or:[{col1: 1}, {col2: 2}]}, function(err, res) {
+  // res is Person where col1 == 1 or col2 == 2
+  ...
+});
+```
