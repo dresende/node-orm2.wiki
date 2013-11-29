@@ -5,11 +5,13 @@ Person.find({status:'active'}, function(err, results) {
  ...
 });
 ```
+
 You can limit your results as well. This limits our results to 10
 ```
 Person.find({status:'active'}, 10, function(err,results) {
   ...
 });
+```
 
 ```Person.all``` is an alias to ```Person.find```
 
