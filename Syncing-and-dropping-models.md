@@ -1,6 +1,6 @@
-Synching is an utility method that creates all the necessary tables in the database for your models and associations to work. Tables are not replaced, they are only created if they don't exist.
+Syncing is an utility method that creates all the necessary tables in the database for your models and associations to work. Tables are not replaced, they are only created if they don't exist.
 
-There are 2 ways of synching:
+There are 2 ways of syncing:
 
 1. Calling `Model.sync(cb)` will only synchronize the model
 2. Calling `db.sync(cb)` will synchronize all models
