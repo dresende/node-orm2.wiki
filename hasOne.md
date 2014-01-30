@@ -34,7 +34,7 @@ Animal.find({ name: "Deco" }).first(function (err, Deco) {
 There are more accessors:
 
 - `getOwner(callback)` - get the associated owner
-- `hasOnwer(callback)` - return (in the callback) if the animal has an owner or not
+- `hasOwner(callback)` - return (in the callback) if the animal has an owner or not
 - `removeOwner(callback)` - remove association with owner (if exists)
 
 ## Reverse Association
