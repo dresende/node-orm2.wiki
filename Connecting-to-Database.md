@@ -111,3 +111,31 @@ database('dbserver1', 'main', function (err, db) {
 ```
 Connections are cached, so models will only be defined once per server+database.<br/>
 Because we're using a connection pool, we don't need to worry about running out of connections and we can run multiple queries at once.
+
+## Troubleshooting
+
+If you are getting this error when connecting to the mysql database:
+
+```js
+Error: connect ECONNREFUSED
+    at errnoException (net.js:670:11)
+    at Object.afterConnect [as oncomplete] (net.js:661:19)
+```
+
+then you could try to add ```socketPath``` parameter:
+
+```js
+var db = orm.connect({
+    host     : "localhost",
+    database : "database",
+    user     : "user",
+    password : "pass",
+    protocol : "mysql",
+    socketPath: '/var/run/mysqld/mysqld.sock',
+    port     : "3306",
+    query    : {
+	pool: true,
+	debug: true
+    }
+});
+```
