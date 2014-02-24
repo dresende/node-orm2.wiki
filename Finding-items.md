@@ -33,7 +33,8 @@ Person.one( function(err, person) {
 ## count
 Get the number of matching records.
 ```
-Person.count({status:'active'}, function(err,activePeople) {
+Person.count({status:'active'}, function(err,activePeopleCount) {
+  // activePeopleCount is integer
   ...
 });
 ```
