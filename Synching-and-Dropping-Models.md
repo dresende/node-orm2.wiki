@@ -54,3 +54,7 @@ orm.connect("mysql://username:password@localhost/database", function (err, db) {
 });
 
 ```
+
+###Dropping Models
+
+Section to come...
