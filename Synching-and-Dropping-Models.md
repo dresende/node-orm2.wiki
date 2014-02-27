@@ -1,6 +1,6 @@
 ###Synching
 
-Below is an example taken from (sql-ddl-sync)[https://github.com/lselvy/node-sql-ddl-sync?source=c].
+Below is an example taken from [sql-ddl-sync](https://github.com/lselvy/node-sql-ddl-sync?source=c).
 
 #### Example
 
