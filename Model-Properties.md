@@ -5,7 +5,8 @@ Models and some associations can have one or more properties. Every property has
 The supported types are:
 
 - `text`: A text string;
-- `number`: A number value;
+- `number`: A floating point number value;
+- `integer`: An integer. You can specify `size: 2|4|8`.
 - `boolean`: A true/false value;
 - `date`: A date object;
 - `enum`: A value from a list of possible values;
@@ -20,7 +21,7 @@ var Person = db.define("person", {
 	name    : { type: "text", size: 50 },
 	surname : { type: "text", defaultValue: "Doe" },
 	male    : { type: "boolean" },
-	vat     : { type: "number", rational: false, unique: true },
+	vat     : { type: "integer", unique: true },
 	country : { type: "enum", values: [ "USA", "Canada", "Rest of the World" ] },
 	birth   : { type: "date", time: false }
 });
@@ -36,7 +37,7 @@ If you're using default options, you can use native types to specify property ty
 var Person = db.define("person", {
 	name    : String,
 	male    : Boolean,
-	vat     : Number,
+	vat     : Number, // FLOAT
 	birth   : Date,
 	country : [ "USA", "Canada", "Rest of the World" ],
 	meta    : Object, // JSON
