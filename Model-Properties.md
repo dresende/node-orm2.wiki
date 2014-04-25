@@ -5,10 +5,10 @@ Models and some associations can have one or more properties. Every property has
 The supported types are:
 
 - `text`: A text string;
-- `number`: A floating point number value;
+- `number`: A floating point number. You can specify `size: 2|4|8`.
 - `integer`: An integer. You can specify `size: 2|4|8`.
 - `boolean`: A true/false value;
-- `date`: A date object;
+- `date`: A date object. You can specify `time: true`
 - `enum`: A value from a list of possible values;
 - `object`: A JSON object;
 - `point`: A N-dimensional point (not generally supported);
@@ -27,7 +27,7 @@ var Person = db.define("person", {
 });
 ```
 
-All types support `required` (boolean), `unique` (boolean) and `defaultValue` (text). Text type also supports maximum `size` of string (number) and `big` (boolean - for very long strings). Number type also supports `rational` (boolean - float/integer), `size` (number - byte size) and `unsigned` (boolean). Date type supports `time` (boolean).
+All types support `required` (boolean), `unique` (boolean) and `defaultValue` (text). Text type also supports maximum `size` of string (number) and `big` (boolean - for very long strings). Number type is a float, `size` (number - byte size) and `unsigned` (boolean). Date type supports `time` (boolean).
 
 **Note that 8 byte numbers [have limitations](http://stackoverflow.com/questions/307179/what-is-javascripts-max-int-whats-the-highest-integer-value-a-number-can-go-t).**
 
