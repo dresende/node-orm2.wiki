@@ -18,7 +18,7 @@ Animal.hasOne(association_name [, association_model [, options ] ]);
 Animal.hasOne("owner", Person);
 ```
 
-In the backstage, what this means is that the `Animal` collection will have a property `owner_id` (this name can be changed in the options, e.g. {field: 'ownerid'}) that will point the someone in the `Person` collection. If can be empty if the association is not required.
+In the backstage, what this means is that the `Animal` collection will have a property `owner_id` (this name can be changed in the options, {field: 'ownerid'}) that will point the someone in the `Person` collection. If can be empty if the association is not required.
 
 This association also creates some additional convenience methods (called association accessors) to help managing this association. The accessor names can be changed (again.. in the options), and by default they assume similar names based on the association name. For instance, looking at the above example you can do something like this:
 
