@@ -44,6 +44,14 @@ var Person = db.define("person", {
 	photo   : Buffer  // binary
 });
 ```
+#### Mapping ORM fields to differently named database columns
+```js
+var Person = db.define("person", {
+	name    : { type: 'text', mapsTo: 'fullname' }
+});
+```
+ORM property `name` maps to person table column `fullname`.
+
 #### Custom types
 
 You can add your own types to ORM like so:
@@ -71,3 +79,5 @@ var LottoTicket = db.define('lotto_ticket', {
   numbers: { type: 'numberArray' }
 });
 ```
+
+There are more advanced custom types available to aid in using things like PostGIS. See [this spec](https://github.com/dresende/node-orm2/blob/master/test/integration/property-custom.js#L75)
