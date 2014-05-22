@@ -14,7 +14,8 @@ var Person = db.define('person', {
 });
 ```
 
-The model is called `person` (which is usually the name of the table in the database), it has 3 properties (name and surname as text and age as number). The second object passed is the options. In this example there is a model method called `fullName`. Here's an example of the usage of this model:
+The model is called `person` (which is usually the name of the table in the database), it has 3 properties (name and surname as text and age as number). A default `id: { type: 'serial', key: true }` property is added if you don't specify any keys yourself. The second object passed is the options.
+In this example there is a model method called `fullName`. Here's an example of the usage of this model:
 
 ```js
 Person.get(73, function (err, person) {
