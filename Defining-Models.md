@@ -28,9 +28,11 @@ Person.get(73, function (err, person) {
 
 This would get person with `id=73` and print it's name and surname. There are other types of [properties available](Model Properties).
 
+
+### API
 ```js
 /**
- * @param {Object} props Properties
+ * @param {Object} props Property definitions
  * @param {object} opts Options
  */
 db.define(props, opts)
