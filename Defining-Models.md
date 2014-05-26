@@ -33,23 +33,23 @@ This would get person with `id=73` and print it's name and surname. There are ot
 ```js
 /**
  * @param {Object} props Property definitions
- * @param {object} opts Options
+ * @param {Object} opts Options
  */
 db.define(props, opts)
 ```
 
-The first object accepted by `db.define()` is referred to as the properties object. It defines all the [properties](https://github.com/dresende/node-orm2/wiki/Model-Properties).
-The second specifies extra options.
+The first object accepted by `db.define()` is referred to as the properties object. It defines all the [properties](https://github.com/dresende/node-orm2/wiki/Model-Properties).<br/>
+The second specifies extra options:
 
 | option name   | option      | description
 |:--------------|:------------|:-----------
-|collection     | String      | Lets you overwrite the table name in the database
-|methods        | Object      | Extra methods to create on model instances. `this` will be the instance.
+|collection     | String      | Lets you overwrite the table name in the database.
+|methods        | Object      | Extra methods to create on model instances. Called with `this` set to the instance.
 |hooks          | Object      | User defined [hooks/callback](https://github.com/dresende/node-orm2/wiki/Model-Hooks).
 |validations    | Object      | User defined [validations](https://github.com/dresende/node-orm2/wiki/Model-Validations)
-|id             | Array       | Deprecated in favour of setting `key: true` on properties
+|id             | Array       | Deprecated in favour of setting `key: true` on properties.
 |cache          | Boolean     | Allows you to disable/enable singleton behaviour. It's called `cache` but it's not cache.
-|autoSave       | Boolean     | Don't recommend using this
-|autoFetch      | Boolean     | Autofetch associations which were defined with `autoFetch` true. I think.
+|autoSave       | Boolean     | Not recommended. Saves model automatically when a property is changed.
+|autoFetch      | Boolean     | ?
 |autoFetchLimit | Number      | How many levels deep to autofetch
 |cascadeRemove  | Boolean     | ?
