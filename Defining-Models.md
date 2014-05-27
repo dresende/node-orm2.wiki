@@ -41,7 +41,7 @@ db.define(props, opts)
 The first object accepted by `db.define()` is referred to as the properties object. It defines all the [properties](https://github.com/dresende/node-orm2/wiki/Model-Properties).<br/>
 The second specifies extra options:
 
-| option name   | option      | description
+| option name   | type        | description
 |:--------------|:------------|:-----------
 |collection     | String      | Lets you overwrite the table name in the database.
 |methods        | Object      | Extra methods to create on model instances. Called with `this` set to the instance.
