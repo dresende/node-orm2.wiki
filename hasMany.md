@@ -32,3 +32,28 @@ patient.addDoctor(surgeon, {why: "remove appendix"}, function(err) { ... } )
 ```
 
 which will add `{patient_id: 4, doctor_id: 6, why: "remove appendix"}` to the join table.
+
+### API
+
+```js
+Model.hasMany(
+  name,       // String. Association name
+  otherModel, // Model. The model we're association to
+  extraProps, // Object. Extra properties that will appear on the join table
+  opts        // Object. Options for the association
+);
+```
+#### opts
+| option name    | type      | description
+|:---------------|:----------|:--------------
+| autoFetch      | Boolean   | Default: false. If true, association will be automatically fetched with parent.
+| autoFetchLimit | Number    | Default: 1. How many levels deep to auto fetch
+| key            | Boolean   | Default: false (for historical reasons). If true, foreign key columns in the table will form a composite key.
+| mergeId        | String    | Custom name for column referencing this model
+| mergeAssocId   | String    | Custom name for column referencing other model
+| reverse        | String    | Default: false. If true, association will be accessible from the other model with the specified name.
+| getAccessor    | String    | Default: 'get' + Name. Allows overwriting associating accessor.
+| setAccessor    | String    | Default: 'set' + Name. Allows overwriting associating accessor.
+| hasAccessor    | String    | Default: 'has' + Name. Allows overwriting associating accessor.
+| delAccessor    | String    | Default: 'del' + Name. Allows overwriting associating accessor.
+| addAccessor    | String    | Default: 'add' + Name. Allows overwriting associating accessor.
