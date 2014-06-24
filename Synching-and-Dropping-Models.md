@@ -5,7 +5,7 @@ Below is an example taken from [sql-ddl-sync](https://github.com/dresende/node-s
 #### Example
 
 Install `orm` & the required driver (eg: `mysql`).
-Create a file with the contents below and change insert your database credentials.
+Create a file with the contents below and insert your database credentials.
 Run once and you'll see table `ddl_sync_test` appear in your database. Then make some changes to it (add/drop/change columns)
 and run the code again. Your table should always return to the same structure.
 
