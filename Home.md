@@ -13,7 +13,7 @@ The next topics are being built. Feel free to help us organize and keep this up-
   1. [[hasOne]]
   1. [[hasMany]]
   1. [[extendsTo]]
-1. [[Synching and Dropping Models]]
+1. [[Syncing and Dropping Models]]
 1. [[Finding Items]]
 1. [[Creating and Updating Items]]
 1. [[Aggregation]]
