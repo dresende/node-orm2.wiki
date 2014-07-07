@@ -49,6 +49,7 @@ Model.hasMany(
 | autoFetch      | Boolean   | Default: false. If true, association will be automatically fetched with parent.
 | autoFetchLimit | Number    | Default: 1. How many levels deep to auto fetch
 | key            | Boolean   | Default: false (for historical reasons). If true, foreign key columns in the table will form a composite key.
+| mergeTable     | String    | Custom name for the merge table
 | mergeId        | String    | Custom name for column referencing this model
 | mergeAssocId   | String    | Custom name for column referencing other model
 | reverse        | String    | Default: false. If true, association will be accessible from the other model with the specified name.
