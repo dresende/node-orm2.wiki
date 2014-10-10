@@ -2,13 +2,13 @@ After [connecting](Connecting to Database), you can use the connection object (`
 
 ```js
 var Person = db.define('person', {
-  id      : { type: 'serial', key: true }, // autoincrementing primary key
-  name    : { type: 'text' },
-  surname : { type: 'text' },
-  age     : { type: 'number' }
+  id:      {type: 'serial', key: true}, // the auto-incrementing primary key
+  name:    {type: 'text'},
+  surname: {type: 'text'},
+  age:     {type: 'number'}
 }, {
   methods : {
-    fullName: function () {
+    fullName: function() {
       return this.name + ' ' + this.surname;
     }
   }
@@ -19,15 +19,14 @@ The model is called `person` (which is usually the name of the table in the data
 In this example there is a model method called `fullName`. Here's an example of the usage of this model:
 
 ```js
-Person.get(73, function (err, person) {
+Person.get(73, function(err, person) {
   if (err) throw err;
 
-  console.log('Hi, my name is %s', person.fullName());
+  console.log('Hi, my name is ' + person.fullName());
 });
 ```
 
 This would get person with `id=73` and print it's name and surname. There are other types of [properties available](Model Properties).
-
 
 ### API
 ```js
