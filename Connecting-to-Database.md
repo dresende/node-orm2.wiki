@@ -61,7 +61,6 @@ ORM Models are bound to database connections, so if you need 'multi-tenancy', th
 
 ```javascript
 // db.js
-
 var connections = {};
 
 function setup(db) {
@@ -95,14 +94,14 @@ module.exports = function(host, database, cb) {
 
 // somewhere else, eg, middleware
 
-var database = require('./database');
+var database = require('./db');
 
-database('dbserver1', 'main', function (err, db) {
+database('dbserver1', 'main', function(err, db) {
   if (err) throw err;
-  
-  db.models.user.find(...);
-  
-  ...
+
+  db.models.user.find({foo: 'bar'}, function(err, rows) {
+    // ...
+  });
 });
 ```
 Connections are cached, so models will only be defined once per server+database.<br/>
