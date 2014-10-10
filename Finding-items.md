@@ -2,14 +2,14 @@
 Find records with matching criteria, can be chained (see below):
 ```javascript
 Person.find({status:'active'}, function(err, results) {
- ...
+  // ...
 });
 ```
 
 You can limit your results as well. This limits our results to 10
 ```javascript
 Person.find({status:'active'}, 10, function(err, results) {
-  ...
+  // ...
 });
 ```
 
