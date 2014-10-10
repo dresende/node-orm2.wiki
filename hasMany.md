@@ -14,21 +14,60 @@ This will create a join table `patient_doctors` when you call `Patient.sync()`:
 
 The following functions will be available:
 
-```js
-patient.getDoctors(function..)           // List of doctors
-patient.addDoctors(docs, function...)    // Adds entries to join table
-patient.setDoctors(docs, function...)    // Removes existing entries in join table, adds new ones
-patient.hasDoctors(docs, function...)    // Checks if patient is associated to specified doctors
-patient.removeDoctors(docs, function...) // Removes specified doctors from join table
+```javascript
+// Get the list of associated doctors
+patient.getDoctors(function(err, doctors) {
+  // ...
+});
 
-doctor.getPatients(function..)
-etc...
+// Add entries to the join table
+patient.addDoctors([phil, bob], function(err) {
+  // ...
+});
+
+// Remove existing entries in join table and add new ones
+patient.setDoctors([phil, nephewOfBob], function(err) {
+  // ...
+});
+
+// Checks if patient is associated to specified doctors
+patient.hasDoctors([bob], function(err, patientHasBobAsADoctor) {
+  // because that is a totally legit and descriptive variable name
+  if (patientHasBobAsADoctor) {
+    // ...
+  } else {
+    // ...
+  }
+});
+
+// Remove specific entries from the join table
+patient.removeDoctors([bob], function(err) {
+  // ...
+});
+
+// And all of the doctor's have their own methods for selecting patients!
+bob.getPatients(function(err, patients) {
+  if (patients.indexOf(you) !== -1) {
+    // woot!
+  } else {
+    // ...
+  }
+});
+
+// and so on and so forth
 ```
 
 To associate a doctor to a patient:
 
-```js
-patient.addDoctor(surgeon, {why: "remove appendix"}, function(err) { ... } )
+```javascript
+patient.addDoctor(surgeon, {why: 'remove appendix'}, function(err) {
+  // ...
+});
+
+// or...
+surgeon.addPatient(patient, {why: 'remove appendix'}, function(err) {
+  // ...
+});
 ```
 
 which will add `{patient_id: 4, doctor_id: 6, why: "remove appendix"}` to the join table.
