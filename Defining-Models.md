@@ -2,14 +2,14 @@ After [connecting](Connecting to Database), you can use the connection object (`
 
 ```js
 var Person = db.define('person', {
-  id      : { type: "serial", key: true }, // autoincrementing primary key
-  name    : { type: "text" },
-  surname : { type: "text" },
-  age     : { type: "number" }
+  id      : { type: 'serial', key: true }, // autoincrementing primary key
+  name    : { type: 'text' },
+  surname : { type: 'text' },
+  age     : { type: 'number' }
 }, {
   methods : {
     fullName: function () {
-      return this.name + " " + this.surname;
+      return this.name + ' ' + this.surname;
     }
   }
 });
@@ -22,7 +22,7 @@ In this example there is a model method called `fullName`. Here's an example of 
 Person.get(73, function (err, person) {
   if (err) throw err;
 
-  console.log("Hi, my name is %s", person.fullName());
+  console.log('Hi, my name is %s', person.fullName());
 });
 ```
 
