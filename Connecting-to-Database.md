@@ -11,40 +11,37 @@ Before connecting, you will need a supported driver. Here's the drivers and vers
 
 These are the versions tested. Use others (older or newer) at your own risk.
 
-For example, to use `mysql` just do:
+For example, to use mySQL just do:
 
-```sh
-npm install mysql@2.0.0-alpha8 --save
+```bash
+$ npm install --save mysql@2.0.0-alpha8
 ```
 
 To connect to a database, you can pass a [URL](https://en.wikipedia.org/wiki/URL) string where the scheme is a supported driver or you can pass an `Object` with the parameters of the connection.
 
-```js
-var orm = require("orm");
+```javascript
+var orm = require('orm');
 
-orm.connect("mysql://root:password@localhost/test", function (err, db) {
-    if (err) {
-        console.log("Something is wrong with the connection", err);
-        return;
-    }
+orm.connect('mysql://root:password@localhost/test', function(err, db) {
+  if (err) return console.error('Connection error: ' + err);
 
-    // connected!
+  // connected
+  // ...
 });
 ```
 
 The callback is only called when the connection is done successfully (or unsuccessfully). You can avoid passing a callback and listen for the `connect` event if you prefer.
 
 ```js
-var orm = require("orm");
-var db  = orm.connect("mysql://root:password@localhost/test");
+var orm = require('orm');
 
-db.on("connect", function (err) {
-    if (err) {
-        console.log("Something is wrong with the connection", err);
-        return;
-    }
+var db = orm.connect('mysql://root:password@localhost/test');
 
-    // connected!
+db.on('connect', function(err) {
+  if (err) return console.error('Connection error: ' + err);
+
+  // connected
+  // ...
 });
 ```
 
@@ -62,32 +59,31 @@ Both `debug` and `pool` can also be set using [Settings](Settings).
 ## Connecting to multiple databases
 ORM Models are bound to database connections, so if you need 'multi-tenancy', that is need to connect to different servers or databases, you can use something like this:
 
-```js
-
-// database.js
+```javascript
+// db.js
 
 var connections = {};
 
 function setup(db) {
-  var User   = db.define('user', ...);
-  var Shirt  = db.define('shirt', ...);
+  var User = db.define('user', ...);
+  var Shirt = db.define('shirt', ...);
   Shirt.hasOne('user', User, ...);
 }
 
-module.exports = function (host, database, cb) {
+module.exports = function(host, database, cb) {
   if (connections[host] && connections[host][database]) {
     return connections[host][database];
   }
   
   var opts = {
-    host     : host,
-    database : database,
-    protocol : 'mysql',
-    port     : '3306',
-    query    : { pool: true }
+    host:     host,
+    database: database,
+    protocol: 'mysql',
+    port:     '3306',
+    query:    {pool: true}
   };
   
-  orm.connect(opts, function (err, db) {
+  orm.connect(opts, function(err, db) {
     if (err) return cb(err);
     
     connections[host] = connections[host] || {};
@@ -116,7 +112,7 @@ Because we're using a connection pool, we don't need to worry about running out 
 
 If you are getting this error when connecting to the mysql database:
 
-```js
+```bash
 Error: connect ECONNREFUSED
     at errnoException (net.js:670:11)
     at Object.afterConnect [as oncomplete] (net.js:661:19)
@@ -126,16 +122,13 @@ then you could try to add ```socketPath``` parameter:
 
 ```js
 var db = orm.connect({
-    host     : "localhost",
-    database : "database",
-    user     : "user",
-    password : "pass",
-    protocol : "mysql",
+    host:     'localhost',
+    database: 'database',
+    user:     'user',
+    password: 'pass',
+    protocol: 'mysql',
     socketPath: '/var/run/mysqld/mysqld.sock',
-    port     : "3306",
-    query    : {
-	pool: true,
-	debug: true
-    }
+    port:     '3306',
+    query:    {pool: true, debug: true}
 });
 ```
