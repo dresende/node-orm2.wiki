@@ -42,8 +42,8 @@ Person.count({status:'active'}, function(err,activePeopleCount) {
 ## exists
 Test a record matching your conditions exists.
 ```
-Person.count({id:1, status:'active'}, function(err,personIsActive) {
-  ...
+Person.exists({id:1, status:'active'}, function(err, personIsActive) {
+  // ...
 });
 ```
 
