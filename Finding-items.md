@@ -53,3 +53,14 @@ Person.find({or:[{col1: 1}, {col2: 2}]}, function(err, res) {
   // res is Person where col1 == 1 or col2 == 2
 });
 ```
+
+## Finding with an `IN`
+`sql-query` (underlying SQL engine) will automatically coerce any array to an `IN` based query.
+
+https://github.com/dresende/node-sql-query/blob/v0.1.23/lib/Where.js#L172
+
+```javascript
+Person.find({id: [1, 2]}, function(err, persons) {
+  // Finds people with id's 1 and 2 (e.g. `WHERE id IN (1, 2)`)
+});
+```
