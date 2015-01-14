@@ -46,6 +46,17 @@ Person.exists({id:1, status:'active'}, function(err, personIsActive) {
 });
 ```
 
+## Filtering and sorting
+We accept 2 objects to perform filtering (first) and aggregate (second). The aggregate object accepts `limit`, `order`, and `groupBy`.
+
+https://github.com/dresende/node-orm2/blob/v2.1.20/lib/AggregateFunctions.js#L36
+
+```javascript
+Person.find({status:'active'}, {limit:10}, function(err, res) {
+  // res is Person where col1 == 1 or col2 == 2
+});
+```
+
 ## Conditions for find/count/one etc.
 All comma seperated key/values are AND'd together in the query. You may prefix a set of conditions with logical operators.
 ```
