@@ -25,7 +25,7 @@ Person.get(1, function(err, person) {
 ## one
 Find one record with similar syntax to find.
 ```javascript
-Person.one(function(err, person) {
+Person.one({status:'active'}, function(err, person) {
   // ...
 });
 ```
