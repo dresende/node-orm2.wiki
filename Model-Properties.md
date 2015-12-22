@@ -81,4 +81,4 @@ var LottoTicket = db.define('lotto_ticket', {
 });
 ```
 
-There are more advanced custom types available to aid in using things like PostGIS. See [this spec](https://github.com/dresende/node-orm2/blob/master/test/integration/property-custom.js#L75)
+There are more advanced custom types available to aid in using things like PostGIS. See [this spec](https://github.com/dresende/node-orm2/blob/master/test/integration/property-custom.js).
