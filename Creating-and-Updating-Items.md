@@ -2,7 +2,7 @@
 ```js
 var newRecord = {};
 newRecord.id = 1;
-newRecord.name = "John"
+newRecord.name = "John";
 Person.create(newRecord, function(err, results) {
  ...
 });
