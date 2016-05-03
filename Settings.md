@@ -50,8 +50,8 @@ Setting | Description
 `properties.primary_key`         | the property name for the primary key of models without an `id` defined
 `properties.association_key`     | the property name of an association key (example: "user_id")
 `properties.required`            | if the default behaviour of a property is to be required or not
-`instance.identityCache`         | if instances should be cached (not actually cache, this is about Singleton behaviour). Set this to `false` to avoid problems.
-`instance.identityCacheSaveCheck` | if instances should be returned from cache if the cached instance is saved or not (don't change this unless you know what you're doing)
+`instance.identityCache`         | if instances should use an identity cache
+`instance.identityCacheSaveCheck` | if instances should be returned from identity cache if the instance is saved or not (don't change this unless you know what you're doing)
 `instance.autoSave`              | if activated, makes instances save instantly when any property is changed
 `instance.autoFetch`             | if associations should be fetched automatically or not
 `instance.autoFetchLimit`        | if `autoFetch` is activated, is the depth of associations it should fetch
