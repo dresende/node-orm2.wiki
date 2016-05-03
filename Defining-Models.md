@@ -47,7 +47,7 @@ The second specifies extra options:
 |hooks          | Object      | User defined [hooks/callback](https://github.com/dresende/node-orm2/wiki/Model-Hooks).
 |validations    | Object      | User defined [validations](https://github.com/dresende/node-orm2/wiki/Model-Validations)
 |id             | Array       | Deprecated in favour of setting `key: true` on properties.
-|cache          | Boolean     | Allows you to disable/enable singleton behaviour. It's called `cache` but it's not cache.
+|identityCache  | Boolean     | Allows you to enable/disable identity cache.
 |autoSave       | Boolean     | Not recommended. Saves model automatically when a property is changed.
 |autoFetch      | Boolean     | ?
 |autoFetchLimit | Number      | How many levels deep to autofetch
