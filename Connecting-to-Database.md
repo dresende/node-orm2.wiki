@@ -2,10 +2,10 @@ Before connecting, you will need a supported driver. Here's the drivers and vers
 
  driver                | npm package                | version
 :----------------------|:---------------------------|:-----
- mysql                 | mysql                      | 2.0.0-alpha9
- postgres<br/>redshift | pg                         | 2.6.2 <sup>[1]</sup>
- sqlite                | sqlite3                    | 2.1.7
- mongodb               | mongodb                    | 1.3.19
+ mysql                 | mysql                      | 2.12.0
+ postgres<br/>redshift | pg                         | 6.1.0 <sup>[1]</sup>
+ sqlite                | sqlite3                    | 3.1.8
+ mongodb               | mongodb                    | 1.4.10
 
 <sup>[1]</sup> If you're connecting to **Heroku**, use version **2.5.0**.
 
