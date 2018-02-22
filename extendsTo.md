@@ -17,4 +17,4 @@ association. In this example you would be able to call `.getAddress(cb)`, `.setA
 
 **Note:** you don't have to save the result from `Person.extendsTo`. It returns an extended model. You can use it to query
 directly this extended table (and even find the related model) but that's up to you. If you only want to access it using the
-original model you can just discard the return.
+original model you can just discard the return
