@@ -49,12 +49,12 @@ var Person = db.define("person", {
 	hooks: {
 		beforeCreate: function (next) {
 			var _this = this;
-			checkName(this, function(err, result)) {
+			checkName(this, function(err, result) {
 				if(err) return next(err);
 				_this.name = result.name;
 				_this.surname = result.surname;
 				next();
-			}
+			})
 		}
 	}
 });
