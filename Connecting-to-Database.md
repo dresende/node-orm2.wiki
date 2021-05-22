@@ -22,7 +22,7 @@ To connect to a database, you can pass a [URL](https://en.wikipedia.org/wiki/URL
 ```javascript
 var orm = require('orm');
 
-orm.connect('mysql://root:password@localhost/test', function(err, db) {
+orm.connect('mysql://root:password@localhost/test?charset=utf8mb4', function(err, db) {
   if (err) return console.error('Connection error: ' + err);
 
   // connected
@@ -35,7 +35,7 @@ The callback is only called when the connection is done successfully (or unsucce
 ```js
 var orm = require('orm');
 
-var db = orm.connect('mysql://root:password@localhost/test');
+var db = orm.connect('mysql://root:password@localhost/test?charset=utf8mb4');
 
 db.on('connect', function(err) {
   if (err) return console.error('Connection error: ' + err);
@@ -53,6 +53,7 @@ Valid options are:
 - `pool` (default: **false**): manages a connection pool (only for `mysql` and `postgres`) using built-in driver pool;
 - `strdates` (default: **false**): saves dates as strings (only for `sqlite`).
 - `timezone` (default: **'local'**): store dates in the database using this timezone (`mysql` and `postgres` only)
+- `charset` (mysql only) eg: 'utf8mb4' assuming your DB & tables are using this encoding
 
 Both `debug` and `pool` can also be set using [Settings](Settings).
 
