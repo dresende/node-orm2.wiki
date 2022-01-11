@@ -14,6 +14,7 @@ The supported types are:
 - `point`: A N-dimensional point (not generally supported);
 - `binary`: Binary data.
 - `serial`: Auto-incrementing integer. Used for primary keys.
+- `uuid`: Only supported by PostgreSQL.
 
 Each type can have additional options. Here's a model definition using most of them:
 
